@@ -1,0 +1,41 @@
+# JO-Radvora .gitignore
+
+# ── 构建产物 ──
+build/
+dist/
+
+# ── Android 签名密钥（绝不能进版本库！）──
+android/*.keystore
+android/gradle.properties
+
+# ── IDE / 编辑器 ──
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.pdb
+*.ipdb
+*.iobj
+*.idb
+
+# ── CMake 缓存 ──
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.sln
+*.vcxproj*
+CTestTestfile.cmake
+
+# ── 临时文件 ──
+*.log
+*.tmp
+*.bak
+*~
+
+# ── Windows ──
+Thumbs.db
+desktop.ini

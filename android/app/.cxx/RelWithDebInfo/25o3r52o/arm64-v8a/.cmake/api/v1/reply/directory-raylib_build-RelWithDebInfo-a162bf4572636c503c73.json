@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "raylib_build",
+		"source" : "C:/Users/27548/Desktop/JO-Radvora/android/raylib-src"
+	}
+}

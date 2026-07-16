@@ -1,0 +1,76 @@
+// JO-Radvora 关卡剧本 Schema
+// 对齐现有 SoA 池字段，驱动 ScriptTimeline 播放器
+// 见 plans/引擎细化-网络同步.md §0.1 三层剧本模型——固定剧本层
+
+namespace jo;
+
+// ── 弹幕发射模式 ──
+// 对齐 main.cpp UpdateEnemies() 四个 case 的发射逻辑
+enum PatternType : byte {
+    Fan    = 0,    // 扇形散射（GRUNT：3发，向下 ±偏移）
+    Ring   = 1,    // 环形弹（SPINNER：8方向，45°间隔）
+    Aimed  = 2,    // 自机狙（SNIPER：朝玩家方向，射出后直线）
+    Missile= 3,    // 导弹（追踪层：实时追踪目标，每帧限速转向）
+    Spiral = 4,    // 螺旋弹（角度随 tick 递增，形成螺旋图案）
+}
+
+// ── 单条弹幕模式参数 ──
+// 对齐 BulletPool::SpawnFixed(x, y, angle, speed, r, life, dmg, sprite, isEnemy)
+table BulletPattern {
+    pattern_type: PatternType = Fan;
+    count:        int   = 1;         // 弹数（扇形/环形用）
+    base_angle:   int   = 0;        // Angle16 基准角（0=Y正/向上）
+    spread:       int   = 0;         // 扇形展开角（Angle16，每发间隔）
+    speed:        int   = 65536;     // Q16.16 定点速度（65536=1.0）
+    radius:       int   = 39322;     // Q16.16 半径（6.0→39322）
+    lifetime:     int   = 300;       // 存活帧数
+    damage:       ushort = 1;
+    sprite_id:    ushort = 1;        // 贴图句柄（0=自机弹, 1/2/3=敌弹）
+    is_enemy:     bool  = true;
+    // ── 导弹专属（pattern_type == Missile 时有效）──
+    target_id:    int   = 0;         // 追踪目标 ID（0=玩家，约定）
+    turn_rate:    int   = 2000;      // Angle16/帧 转向上限（2000≈11°/帧）
+}
+
+// ── 敌机生成事件 ──
+// 对齐 EnemyPool::Spawn(t, x, y, vx, vy, r, health, rate)
+// 以及 EnemyFire 触发用（每个敌机内嵌一个射击模式，每 fireRate 帧发一次）
+table EnemySpawn {
+    enemy_type:   ubyte = 0;         // EnemyType 枚举值（0=GRUNT,1=SPINNER,2=SNIPER）
+    pos_x:        int   = 0;         // Q16.16 生成位置
+    pos_y:        int   = 0;
+    vel_x:        int   = 0;         // Q16.16 速度
+    vel_y:        int   = 0;
+    radius:       int   = 1572864;   // Q16.16 半径（24.0→1572864）
+    hp:           int   = 30;
+    fire_rate:    int   = 60;        // 射击间隔帧数
+    fire_pattern: BulletPattern;     // 该敌机射击模式（可选，缺省用类型默认）
+}
+
+// ── 时间轴事件 ──
+// 按帧号 tick 触发的事件，ScriptTimeline::Tick(level, tick) 逐帧扫描
+enum EventType : byte {
+    SpawnEnemy    = 0,    // 生成敌机
+    FirePattern   = 1,    // 在指定位置直接发射一组弹（无宿主敌机）
+    // 预留：背景切换/BGM 触发/对话/清波检测
+}
+
+table TimelineEvent {
+    tick:   int   = 0;            // 触发帧号（自关卡开始）
+    event_type: EventType = SpawnEnemy;
+    enemy:  EnemySpawn;           // 当 event_type == SpawnEnemy 时有效
+    fire_x: int = 0;              // FirePattern 用：发射位置
+    fire_y: int = 0;
+    pattern: BulletPattern;       // event_type == FirePattern 时有效
+    // 预留：wave_id / condition 字段（清波触发用，后期）
+}
+
+// ── 关卡根表 ──
+table Level {
+    name:    string;
+    width:   int   = 2160;     // 逻辑画布宽
+    height:  int   = 3840;     // 逻辑画布高
+    events:  [TimelineEvent];  // 时间轴事件序列（按 tick 升序）
+}
+
+root_type Level;

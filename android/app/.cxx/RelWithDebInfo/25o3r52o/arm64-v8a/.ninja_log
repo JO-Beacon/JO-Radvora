@@ -1,0 +1,15 @@
+# ninja log v6
+28	297	8042623278499772	CMakeFiles/JO-Radvora.dir/C_/Users/27548/Desktop/JO-Radvora/src/math/SinTable.cpp.o	1b336616634e127c
+23	301	8042623278449788	CMakeFiles/JO-Radvora.dir/C_/Users/27548/Desktop/JO-Radvora/src/core/GameLoop.cpp.o	d90ac34a07b38d70
+25	308	8042623278479800	CMakeFiles/JO-Radvora.dir/C_/Users/27548/Desktop/JO-Radvora/src/core/GameState.cpp.o	fa1abf2e93095395
+18	437	8042623278409768	raylib_build/raylib/CMakeFiles/raylib.dir/C_/Users/27548/AppData/Local/Android/Sdk/ndk/25.2.9519653/sources/android/native_app_glue/android_native_app_glue.c.o	dfbb1e057dfa1c5d
+11	677	8042623278339812	raylib_build/raylib/CMakeFiles/raylib.dir/rshapes.c.o	a7c4918048a57fbc
+30	760	8042623278519799	CMakeFiles/JO-Radvora.dir/C_/Users/27548/Desktop/JO-Radvora/src/physics/Collision.cpp.o	781cd086d6a9c51b
+21	1248	8042623278429768	CMakeFiles/JO-Radvora.dir/C_/Users/27548/Desktop/JO-Radvora/src/main.cpp.o	b1fe8116c01bfeb6
+14	2213	8042623278359778	raylib_build/raylib/CMakeFiles/raylib.dir/rtext.c.o	6aff80c3df487f90
+6	2919	8042623278289774	raylib_build/raylib/CMakeFiles/raylib.dir/rcore.c.o	b7574e4b38df544a
+16	5772	8042623278389772	raylib_build/raylib/CMakeFiles/raylib.dir/rtextures.c.o	aa53b53a266298d
+9	7030	8042623278309807	raylib_build/raylib/CMakeFiles/raylib.dir/rmodels.c.o	eff8263e3e183f0d
+4	8957	8042623278259764	raylib_build/raylib/CMakeFiles/raylib.dir/raudio.c.o	3809cfbec222d6f2
+8957	9031	8042623367796341	raylib_build/raylib/libraylib.a	9359605c46957f9a
+9031	9128	8042623368539967	C:/Users/27548/Desktop/JO-Radvora/android/app/build/intermediates/cxx/RelWithDebInfo/25o3r52o/obj/arm64-v8a/libJO-Radvora.so	ea030483fea5b4bc

@@ -1,0 +1,58 @@
+{
+  name: "level1-smoketest",
+  width: 2160,
+  height: 3840,
+  events: [
+    // 导弹测试 (tick=60): 从顶部左右两侧各发射 1 发朝下追踪弹，形成夹击弧线
+    //   坐标为 Q16.16 定点数：左发 x≈700(45875200)，右发 x≈1460(95682560)，y≈3584(234881024)
+    //   turn_rate: Angle16 单位/帧。200≈1.1°/帧，转弯半径≈183px（速度3.5下）。
+    //              调小→弧更缓更明显，调大→转弯更急。范围建议 100~600。
+    { tick:60, event_type:"FirePattern", fire_x:45875200,  fire_y:234881024, pattern:{pattern_type:"Missile", base_angle:32768, speed:229376, radius:1048576, lifetime:480, damage:1, sprite_id:4, is_enemy:true, target_id:0, turn_rate:200} },
+    { tick:60, event_type:"FirePattern", fire_x:95682560, fire_y:234881024, pattern:{pattern_type:"Missile", base_angle:32768, speed:229376, radius:1048576, lifetime:480, damage:1, sprite_id:4, is_enemy:true, target_id:0, turn_rate:200} },
+    // 波1 (tick=120): GRUNT 杂兵 x4
+    { tick:120, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:120, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:120, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:120, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波2 (tick=240): SPINNER 旋风 x4
+    { tick:240, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:240, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:240, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:240, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波3 (tick=360): SNIPER 狙击手 x4
+    { tick:360, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:360, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:360, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:360, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波4 (tick=480): GRUNT 杂兵 x4
+    { tick:480, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:480, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:480, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:480, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波5 (tick=600): SPINNER 旋风 x4
+    { tick:600, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:600, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:600, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:600, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波6 (tick=720): SNIPER 狙击手 x4
+    { tick:720, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:720, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:720, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:720, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波7 (tick=840): GRUNT 杂兵 x4
+    { tick:840, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:840, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:840, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:840, event_type:"SpawnEnemy", enemy:{enemy_type:0, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波8 (tick=960): SPINNER 旋风 x4
+    { tick:960, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:960, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:960, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:960, event_type:"SpawnEnemy", enemy:{enemy_type:1, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    // 波9 (tick=1080): SNIPER 狙击手 x4
+    { tick:1080, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:13107200,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:1080, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:49807360,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:1080, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:86484480,  pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} },
+    { tick:1080, event_type:"SpawnEnemy", enemy:{enemy_type:2, pos_x:123170816, pos_y:254873600, vel_x:0, vel_y:-98304, radius:1572864, hp:30, fire_rate:60} }
+  ]
+}
